@@ -1,0 +1,14 @@
+{
+  "name": "Hello",
+  "version": "22.16.0",
+  "description": "Hello world program ",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "Shivam",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

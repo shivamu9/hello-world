@@ -1,23 +1,28 @@
 const http = require('http');
 const fs = require('fs');
-const PORT = 8080;
+const path = require('path');
+
+const port = 8000;
 
 const server = http.createServer((req, res) => {
-    // Read the index.html file
-    fs.readFile(__dirname + '/index.html', (err, html) => {
-        if (err) {
-            // Handle file read error
-            res.writeHead(404, { 'Content-Type': 'text/plain' });
-            res.end('404 Not Found');
-            return;
-        }
-
-        // Send the HTML content as the response
-        res.writeHead(200, { 'Content-Type': 'text/html' });
-        res.end(html);
-    });
+    // Serve the index.html file
+    if (req.url === '/' || req.url === '/index.html') {
+        fs.readFile(path.join(__dirname, 'index.html'), (err, data) => {
+            if (err) {
+                res.writeHead(500, { 'Content-Type': 'text/plain' });
+                res.end('Internal Server Error');
+            } else {
+                res.writeHead(200, { 'Content-Type': 'text/html' });
+                res.end(data);
+            }
+        });
+    } else {
+        // Handle other routes (optional)
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('404 Not Found');
+    }
 });
 
-server.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+server.listen(port, () => {
+    console.log(`Server running at http://localhost:${port}/`);
 });
